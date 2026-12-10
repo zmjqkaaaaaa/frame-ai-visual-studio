@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{title}} · FRAME</title>
+  <link rel="stylesheet" href="/frame.css">
+</head>
+<body>
+  <header class="masthead">
+    <div class="site-width masthead-inner">
+      <a class="brand" href="/landing" aria-label="FRAME 产品介绍"><span class="brand-mark" aria-hidden="true"></span>FRAME</a>
+      <a class="header-link" href="/landing">产品介绍 <span aria-hidden="true">↗</span></a>
+    </div>
+  </header>
+  <main class="auth-area">
+    <section class="panel" aria-labelledby="auth-title">
+      <h1 id="auth-title">{{title}}</h1>
+      <p class="panel-intro">{{description}}</p>
+      {{feedback}}
+      <form class="form-stack" method="post" action="{{action}}">
+        {{fields}}
+        <button class="primary-link" type="submit">{{button}}</button>
+      </form>
+    </section>
+  </main>
+</body>
+</html>

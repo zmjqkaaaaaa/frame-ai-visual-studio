@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="FRAME 是本机 AI 视觉创作工作台。用聊天生成和修改图片，在无限画布排版，用工作流复用图像处理步骤。">
+  <title>FRAME · AI 视觉创作工作台</title>
+  <link rel="stylesheet" href="/frame.css">
+  <link rel="stylesheet" href="/landing.css">
+  <script src="/landing.js" defer></script>
+</head>
+<body class="landing">
+  <header class="masthead">
+    <div class="site-width masthead-inner">
+      <a class="brand" href="/landing" aria-label="FRAME 产品介绍"><span class="brand-mark" aria-hidden="true"></span>FRAME</a>
+      <nav class="landing-nav" aria-label="介绍页导航">
+        <a href="#capabilities">核心能力</a><a href="#demo">场景演示</a><a href="#faq">常见问题</a>
+      </nav>
+      <a class="landing-arrow landing-workspace" href="{{entry}}">{{entry_label}} <span aria-hidden="true">↗</span></a>
+    </div>
+  </header>
+  <main class="site-width">
+    <section class="landing-hero" aria-labelledby="hero-title">
+      <div class="landing-intro">
+        <p class="landing-eyebrow"><span></span> AI 视觉创作工作台</p>
+        <h1 id="hero-title">从一句需求，<br>到一套视觉<em>作品。</em></h1>
+        <p>用聊天生成和修改图片，在无限画布排版，再把重复的图像处理做成可复用的工作流。</p>
+        <div class="landing-actions">
+          <a class="primary-link" href="{{chat}}">开始创作 <span aria-hidden="true">↗</span></a>
+          <a class="landing-arrow" href="#demo">查看场景 <span aria-hidden="true">↓</span></a>
+        </div>
+      </div>
+      <figure class="landing-hero-figure">
+        <div class="landing-board" aria-label="画布场景示意，两张柑橘饮料海报版本">
+          <div class="board-top"><span>柑橘气泡水 / 上新视觉</span><span>画布示意</span></div>
+          <div class="board-image board-image-alt">
+            <img src="/landing/citrus-night.webp" width="720" height="880" alt="深蓝夜色版柑橘饮料海报">
+          </div>
+          <div class="board-image board-image-main">
+            <img src="/landing/citrus-amber.webp" fetchpriority="high" width="720" height="880" alt="暖橙背景与柑橘气泡水罐构成的原创产品海报">
+          </div>
+          <div class="board-note"><span>文字层</span><strong>夏日气泡计划</strong></div>
+        </div>
+        <figcaption><span>上新视觉项目</span><span>本地原创示例 · 界面示意</span></figcaption>
+      </figure>
+    </section>
+
+    <section class="landing-capabilities" id="capabilities" aria-labelledby="cap-title">
+      <div class="landing-heading">
+        <h2 id="cap-title">从第一张图，到交付。</h2>
+        <p>项目背景、素材和作品留在同一工作区。用对话发起创作，用画布定稿，用工作流重复执行。</p>
+      </div>
+      <div class="landing-feature-list">
+        <article>
+          <h3>聊天创作</h3><p>带上项目背景和参考图。需求还模糊时先确认计划，多风格分别出图。</p>
+          <a class="landing-arrow" href="{{chat}}">打开聊天工作台 <span aria-hidden="true">↗</span></a>
+        </article>
+        <article>
+          <h3>无限画布</h3><p>对照图片版本，缩放、分组、对齐排版，加上可再编辑的文字并导出。</p>
+          <a class="landing-arrow" href="{{canvas}}">打开画布 <span aria-hidden="true">↗</span></a>
+        </article>
+        <article>
+          <h3>局部改图</h3><p>用画笔圈出要改的区域。支持蒙版的服务可生成子版本，圈选外像素保留。</p>
+          <a class="landing-arrow" href="{{canvas}}">去画布选图 <span aria-hidden="true">↗</span></a>
+        </article>
+        <article id="workflow">
+          <h3>条件工作流</h3><p>按尺寸或参数决定分支，需要时加入人工确认。未命中的分支会跳过。</p>
+          {{workflow}}
+        </article>
+        <article>
+          <h3>项目与素材</h3><p>在项目内保存品牌背景、文字和参考图。创作时记录当时使用的上下文。</p>
+          <a class="landing-arrow" href="{{projects}}">打开项目与素材 <span aria-hidden="true">↗</span></a>
+        </article>
+        <article>
+          <h3>成本统计</h3><p>按项目、模型和日期查看请求。实际金额、估算和未知分别显示，按币种汇总。</p>
+          <a class="landing-arrow" href="{{costs}}">打开费用记录 <span aria-hidden="true">↗</span></a>
+        </article>
+      </div>
+    </section>
+
+    <section class="landing-demo" id="demo" aria-labelledby="demo-title">
+      <div class="landing-heading">
+        <h2 id="demo-title">同一组素材，三种用法。</h2>
+        <p>演示使用本地原创图。切换场景只查看示意，页面不会提交生成任务或调用模型。</p>
+      </div>
+      <div class="demo-tabs" aria-label="切换演示场景">
+        <a href="#demo-chat" id="demo-chat-tab">新品海报</a>
+        <a href="#demo-mask" id="demo-mask-tab">局部换色</a>
+        <a href="#demo-flow" id="demo-flow-tab">商品图出稿</a>
+      </div>
+      <article class="demo-panel" id="demo-chat" aria-labelledby="demo-chat-tab">
+        <div class="demo-copy">
+          <h3>一句要求，两张独立海报</h3>
+          <p class="demo-prompt">「给柑橘气泡水做两张新品海报，一张暖橙日光，一张深蓝夜色。」</p>
+          <p>确认规格后，把两个设计方向分别放到画布上比较，再为选中的版本添加可编辑标题。</p>
+        </div>
+        <div class="demo-gallery">
+          <figure><img src="/landing/citrus-amber.webp" width="720" height="880" alt="暖橙日光海报" loading="lazy"><figcaption>暖橙日光</figcaption></figure>
+          <figure><img src="/landing/citrus-night.webp" width="720" height="880" alt="深蓝夜色海报" loading="lazy"><figcaption>深蓝夜色</figcaption></figure>
+        </div>
+      </article>
+      <article class="demo-panel" id="demo-mask" aria-labelledby="demo-mask-tab">
+        <div class="demo-copy">
+          <h3>只换罐身标签的颜色</h3>
+          <p>这组示例仅替换框内标签颜色。背景、罐身其余部分与阴影都保留，修改图作为单独版本。</p>
+        </div>
+        <div class="demo-gallery">
+          <figure><div class="demo-mask"><img src="/landing/citrus-amber.webp" width="720" height="880" alt="修改前，橙色标签有虚线范围" loading="lazy"></div><figcaption>原图 · 修改范围示意</figcaption></figure>
+          <figure><img src="/landing/citrus-teal.webp" width="720" height="880" alt="修改后，仅标签变为青绿" loading="lazy"><figcaption>新版本 · 青绿标签</figcaption></figure>
+        </div>
+      </article>
+      <article class="demo-panel" id="demo-flow" aria-labelledby="demo-flow-tab">
+        <div class="demo-copy">
+          <h3>先检查比例，再导出</h3>
+          <p>检查主图是否为方图。满足时直接导出，不满足时先加留边，再导出方图。这条路径可以只用本地处理。</p>
+        </div>
+        <div class="demo-flow-diagram" aria-label="输入主图，检查比例，满足直接导出，不满足先加留边再导出">
+          <div class="demo-flow-input"><img src="/landing/citrus-amber.webp" width="720" height="880" alt="输入一张竖版产品图" loading="lazy"><span>输入主图</span></div>
+          <span class="flow-arrow" aria-hidden="true">↓</span>
+          <div class="demo-flow-condition">宽高比是否为 1:1？</div>
+          <div class="demo-flow-branches">
+            <div><span>满足</span><strong>直接导出</strong></div>
+            <div><span>不满足 · 此例</span><strong>加留边 → 导出</strong></div>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <section class="landing-faq" id="faq" aria-labelledby="faq-title">
+      <h2 id="faq-title">常见问题</h2>
+      <div>
+        <details><summary>怎么进入工作台？</summary><p>用本机已有账号登录。首次启动时由工作台引导创建第一个管理员，之后由管理员创建其他成员。</p></details>
+        <details><summary>不开通外部图片服务也能使用吗？</summary><p>可以用本地模拟模式走通创作流程，模拟图片有标记。真实生成需要管理员接入图片服务；局部改图还要求服务支持蒙版。</p></details>
+        <details><summary>关闭页面后，生成任务还在吗？</summary><p>在 FRAME 程序继续运行时，关闭浏览器不会取消任务。重新打开工作台可以查看进度和结果。</p></details>
+        <details><summary>数据和费用记录在哪里？</summary><p>项目、素材、作品和记录保存在本机。启用外部模型时，请求所需内容会发送给配置的服务。费用页按请求记录金额来源，并按币种分别汇总。</p></details>
+      </div>
+    </section>
+    <footer class="landing-footer">
+      <span class="brand"><span class="brand-mark" aria-hidden="true"></span>FRAME</span>
+      <a class="landing-arrow" href="{{entry}}">{{entry_label}} <span aria-hidden="true">↗</span></a>
+    </footer>
+  </main>
+</body>
+</html>
